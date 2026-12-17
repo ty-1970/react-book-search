@@ -79,3 +79,29 @@ button {
   color: #555;
   font-size: 14px;
 }
+
+.detail {
+  background: #fff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.detail h2 {
+  margin-top: 0;
+}
+
+.card button {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card button {
+  margin-top: auto;
+}
