@@ -2,8 +2,9 @@ import { useEffect, useState } from "react"
 
 export default function App() {
   const [query, setQuery] = useState("React")
-  const [books, setBooks] = useState([])
-  const [status, setStatus] = useState("idle")
+const [books, setBooks] = useState([])
+const [status, setStatus] = useState("idle")
+const [selectedBook, setSelectedBook] = useState(null)
 
   async function searchBooks(keyword) {
     if (keyword.trim() === "") return
@@ -12,7 +13,7 @@ export default function App() {
       const url =
         "https://openlibrary.org/search.json?q=" +
         encodeURIComponent(keyword) +
-        "&limit=20&fields=key,title,author_name,first_publish_year,cover_i"
+"&limit=20&fields=key,title,author_name,first_publish_year,cover_i,publisher,number_of_pages_median,isbn"
       const response = await fetch(url)
       if (response.status === 422) {
         setBooks([])
@@ -55,6 +56,17 @@ export default function App() {
         <p>見つかりませんでした。別のキーワードで試してください。</p>
       )}
 
+{selectedBook && (
+  <section className="detail">
+    <h2>{selectedBook.title}</h2>
+    <p>著者：{selectedBook.author_name ? selectedBook.author_name.join(", ") : "不明"}</p>
+    <p>出版社：{selectedBook.publisher ? selectedBook.publisher[0] : "不明"}</p>
+    <p>ページ数：{selectedBook.number_of_pages_median ?? "不明"}</p>
+    <p>ISBN：{selectedBook.isbn ? selectedBook.isbn[0] : "不明"}</p>
+    <button onClick={() => setSelectedBook(null)}>閉じる</button>
+  </section>
+)}
+
       <div className="grid">
         {books.map((book) => (
           <section key={book.key} className="card">
@@ -69,6 +81,7 @@ export default function App() {
             <h2>{book.title}</h2>
             <p>{book.author_name ? book.author_name.join(", ") : "著者不明"}</p>
             <p>{book.first_publish_year ? `${book.first_publish_year}年` : "出版年不明"}</p>
+            <button onClick={() => setSelectedBook(book)}>詳細</button>
           </section>
         ))}
       </div>
