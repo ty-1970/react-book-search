@@ -1,16 +1,36 @@
-# React + Vite
+# 書籍検索アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+キーワードで本を探せる、React製の書籍検索アプリです。
+Open Library APIから書籍情報を取得し、表紙を見ながら候補を比較できます。
 
-Currently, two official plugins are available:
+## 機能
+- キーワード検索（タイトル・著者名）
+- 検索結果の一覧表示（表紙・タイトル・著者・出版年）
+- 本の詳細表示（出版社・ページ数・ISBN）
+- 読み込み中・通信失敗・0件の表示切り替え
+- スマートフォンでも見やすいレスポンシブ対応
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 使用技術
+- React
+- Vite
+- Open Library Search API
 
-## React Compiler
+## 設計
+設計の考え方は [docs/design.md](docs/design.md) にまとめています。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ローカルでの起動
+```bash
+npm install
+npm run dev
 
-## Expanding the Oxlint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 工夫した点
+入力のたびに通信せず、検索ボタンで通信してAPIへの負荷を抑えた
+詳細表示では再通信せず、取得済みデータを使った
+APIが検索条件を受け付けない場合（422）を、0件として表示した
+表紙・著者・出版年が欠けている場合の代替表示を用意した
+
+## 今後の改善
+お気に入り保存
+並び替え
+もっと見る（追加読み込み）
