@@ -40,7 +40,9 @@ const [selectedBook, setSelectedBook] = useState(null)
 
   return (
     <main>
-      <h1>書籍検索</h1>
+  <img src="public/main-visual.webp" alt="" className="main-visual" />
+  <h1>書籍検索</h1>
+<p>タイトルや著者名から、本を探せます。</p>
       <form onSubmit={handleSubmit}>
         <input
           value={query}
