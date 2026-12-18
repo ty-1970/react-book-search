@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import mainVisual from "./assets/main-visual.webp"
 
 export default function App() {
   const [query, setQuery] = useState("React")
@@ -40,7 +41,7 @@ const [selectedBook, setSelectedBook] = useState(null)
 
   return (
     <main>
-  <img src="public/main-visual.webp" alt="" className="main-visual" />
+  <img src={mainVisual} alt="" className="main-visual" />
   <h1>書籍検索</h1>
 <p>タイトルや著者名から、本を探せます。</p>
       <form onSubmit={handleSubmit}>
