@@ -3,6 +3,8 @@
 キーワードで本を探せる、React製の書籍検索アプリです。
 Open Library APIから書籍情報を取得し、表紙を見ながら候補を比較できます。
 
+公開URL：https://react-book-search-ecru.vercel.app/
+
 ## 機能
 - キーワード検索（タイトル・著者名）
 - 検索結果の一覧表示（表紙・タイトル・著者・出版年）
